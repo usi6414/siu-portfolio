@@ -25,20 +25,29 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   pages: { signIn: "/login" },
   providers: [
     Credentials({
-      credentials: { email: {}, password: {} },
+      credentials: { username: {}, password: {} },
       async authorize(credentials) {
-        const email = String(credentials?.email ?? "").trim().toLowerCase()
+        // 아이디로 로그인 (예전에 이메일로 가입한 계정은 이메일을 입력해도 됨)
+        const id = String(credentials?.username ?? "").trim().toLowerCase()
         const password = String(credentials?.password ?? "")
-        if (!email || !password) return null
+        if (!id || !password) return null
 
         await connectDB()
-        const user = await User.findOne({ email })
-        // 이메일이 없을 때와 비밀번호가 틀릴 때를 구분하지 않고 똑같이 실패 처리
+        // 문자열로 고정해서 찾으므로 {"$ne": ""} 같은 객체를 넣는 NoSQL Injection이 통하지 않아요.
+        const user = await User.findOne(id.includes("@") ? { email: id } : { username: id })
+        // 아이디가 없을 때와 비밀번호가 틀릴 때를 구분하지 않고 똑같이 실패 처리
         if (!user) return null
         const ok = await bcrypt.compare(password, user.passwordHash)
         if (!ok) return null
 
-        return { id: String(user._id), name: user.name, email: user.email, role: user.role }
+        // 관리자: DB의 role이 admin이거나, .env.local의 ADMIN_USERS(쉼표로 구분)에 아이디(또는 예전 이메일)가 있는 계정
+        const admins = (process.env.ADMIN_USERS ?? "")
+          .split(",")
+          .map((e) => e.trim().toLowerCase())
+          .filter(Boolean)
+        const isAdmin = user.role === "admin" || [user.username, user.email].some((v) => v && admins.includes(v))
+
+        return { id: String(user._id), name: user.name, email: user.email ?? null, role: isAdmin ? "admin" : "user" }
       },
     }),
   ],

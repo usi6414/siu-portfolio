@@ -10,7 +10,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return (
     <PageShell>
       <div className="mx-auto max-w-md">
-        <SectionTitle eyebrow="Login" title="로그인" description="가입한 이메일과 비밀번호로 로그인하세요." />
+        <SectionTitle eyebrow="Login" title="로그인" description="가입한 아이디와 비밀번호로 로그인하세요." />
         <LoginForm callbackUrl={typeof callbackUrl === "string" ? callbackUrl : "/"} />
       </div>
     </PageShell>

@@ -1,4 +1,13 @@
-import type { TeamProject } from "@/lib/profile"
+import { ChartColumn, ClipboardList, Salad, Target, UsersRound, type LucideIcon } from "lucide-react"
+import type { RoleIcon, TeamProject } from "@/lib/profile"
+
+// 역할별 아이콘: 통계 · 기록 · 음식 추천 · 목표
+const roleIcons: Record<RoleIcon, LucideIcon> = {
+  chart: ChartColumn,
+  record: ClipboardList,
+  food: Salad,
+  target: Target,
+}
 
 export function TeamProjectCard({ project: p }: { project: TeamProject }) {
   return (
@@ -36,22 +45,34 @@ export function TeamProjectCard({ project: p }: { project: TeamProject }) {
           <div>
             <h4 className="text-sm font-semibold text-zinc-400">팀 역할 분담</h4>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-              {p.roles.map((r) => (
-                <li
-                  key={r.part}
-                  className={`rounded-lg border px-3 py-2 text-sm ${
-                    r.me
-                      ? "border-gold-200 bg-gold-50 text-gold-700"
-                      : "border-zinc-200 text-zinc-500"
-                  }`}
-                >
-                  <p className="font-semibold">{r.part}</p>
-                  <p className="text-xs opacity-80">
-                    {r.owner}
-                    {r.me && " (나)"}
-                  </p>
-                </li>
-              ))}
+              {p.roles.map((r) => {
+                const Icon = r.icon ? roleIcons[r.icon] : UsersRound
+                return (
+                  <li
+                    key={r.part}
+                    className={`flex items-center gap-3 rounded-lg border px-3 py-2 text-sm ${
+                      r.me
+                        ? "border-gold-200 bg-gold-50 text-gold-700"
+                        : "border-zinc-200 text-zinc-500"
+                    }`}
+                  >
+                    <span
+                      className={`grid size-8 shrink-0 place-items-center rounded-lg ${
+                        r.me ? "bg-white text-gold-600 ring-1 ring-gold-200" : "bg-zinc-100 text-zinc-500"
+                      }`}
+                    >
+                      <Icon className="size-4" aria-hidden />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-semibold">{r.part}</span>
+                      <span className="block text-xs opacity-80">
+                        {r.owner}
+                        {r.me && " (나)"}
+                      </span>
+                    </span>
+                  </li>
+                )
+              })}
             </ul>
           </div>
         )}

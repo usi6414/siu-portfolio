@@ -60,7 +60,7 @@ const projects: Project[] = [
       "소개, 프로젝트 목록, 방명록으로 구성한 개인 홈페이지입니다. 방명록 글은 MongoDB에 저장하고 Vercel로 배포했습니다.",
     tech: "Next.js, React, Mongoose, MongoDB, Tailwind CSS, Vercel",
     link: "https://github.com/usi6414/siu-portfolio",
-        demo: "https://my-app2-six-psi.vercel.app",     
+        demo: "https://siu-portfolio-eight.vercel.app",
     learned: [
       "수업 때 만든 구조를 응용해 소개, 프로젝트, 방명록 페이지를 직접 구성하기",
       "방명록 글자 수를 서버에서 검사해 너무 긴 입력을 막는 방법",

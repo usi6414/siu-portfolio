@@ -86,6 +86,9 @@ export const studies: StudyArea[] = [
   },
 ]
 
+// 팀 역할 분담 카드 옆에 보여줄 아이콘 종류
+export type RoleIcon = "chart" | "record" | "food" | "target"
+
 export type TeamProject = {
   name: string
   period: string
@@ -93,7 +96,7 @@ export type TeamProject = {
   summary: string
   myRole: string
   contributions: string[]
-  roles?: { part: string; owner: string; me?: boolean }[] // 팀 역할 분담
+  roles?: { part: string; owner: string; me?: boolean; icon?: RoleIcon }[] // 팀 역할 분담
   tech: string[]
   link?: string
   demo?: string // Vercel 등 배포 주소
@@ -113,10 +116,10 @@ export const teamProjects: TeamProject[] = [
       "추천 기능에 필요한 공공 데이터 API를 직접 조사 — API 데이터는 검색에만 쓰고, 사용자가 저장한 음식만 DB에 남도록 설계",
     ],
     roles: [
-      { part: "식단 저장 · 통계", owner: "팀장 윤도현" },
-      { part: "탄단지 기록 · 잔여량", owner: "팀원 곽건우" },
-      { part: "부족 영양소 음식 추천", owner: "팀원 유시우", me: true },
-      { part: "개인별 목표 · 권장량", owner: "팀원 홍영우" },
+      { part: "식단 저장 · 통계", owner: "팀장 윤도현", icon: "chart" },
+      { part: "탄단지 기록 · 잔여량", owner: "팀원 곽건우", icon: "record" },
+      { part: "부족 영양소 음식 추천", owner: "팀원 유시우", me: true, icon: "food" },
+      { part: "개인별 목표 · 권장량", owner: "팀원 홍영우", icon: "target" },
     ],
     tech: ["Next.js", "TypeScript", "Server Actions", "MongoDB", "공공데이터 API", "Three.js"],
     link: "https://github.com/hellovkd/JBU-Web-programing-team-project",

@@ -4,13 +4,16 @@ import { course, phases } from "@/lib/study"
 import { studies, teamProjects } from "@/lib/profile"
 import { PageShell, SectionTitle } from "@/components/Section"
 import { StudyAreaCards, phaseColors } from "@/components/StudyParts"
+import { getStudyNotes, isAdmin } from "@/lib/study-notes"
+import { categoryStyle } from "@/lib/study-categories"
 
 export const metadata: Metadata = {
   title: "공부한 내용 | 유시우 포트폴리오",
 }
 
-export default function StudyPage() {
+export default async function StudyPage() {
   const weekCount = phases.reduce((n, p) => n + p.weeks.length, 0)
+  const [notes, admin] = await Promise.all([getStudyNotes(), isAdmin()])
 
   return (
     <PageShell>
@@ -100,6 +103,52 @@ export default function StudyPage() {
             )
           })}
         </ol>
+      </section>
+
+      {/* 새로 공부한 내용 (사이트에서 직접 추가) */}
+      <section id="notes" className="mt-24 scroll-mt-24">
+        <SectionTitle
+          eyebrow="Study Log"
+          title="새로 공부한 내용"
+          description="수업 이후에도 꾸준히 공부한 내용을 정리하고 있어요."
+          action={
+            admin && (
+              <Link
+                href="/study/notes/new"
+                className="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+              >
+                + 공부 내용 추가
+              </Link>
+            )
+          }
+        />
+        {notes.length === 0 ? (
+          <p className="rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center text-zinc-500">
+            아직 추가한 공부 기록이 없어요.
+          </p>
+        ) : (
+          <ul className="grid gap-4 md:grid-cols-2">
+            {notes.map((n) => (
+              <li key={n.id}>
+                <Link
+                  href={`/study/notes/${n.id}`}
+                  className="group flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-gold-200 hover:shadow-md"
+                >
+                  <div className="flex items-center justify-between gap-3 text-sm">
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${categoryStyle[n.category] ?? categoryStyle["기타"]}`}>
+                      {n.category}
+                    </span>
+                    <span className="text-zinc-400">{n.studiedAt.replaceAll("-", ".")}</span>
+                  </div>
+                  <h3 className="mt-3 font-bold text-zinc-700 group-hover:text-gold-700">{n.title}</h3>
+                  <p className="mt-2 line-clamp-2 text-sm leading-6 text-zinc-500">
+                    {n.content.split("\n").map((l) => l.trim().replace(/^[-•*]\s*/, "")).filter(Boolean).join(" · ")}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       {/* 기술 스택 */}

@@ -46,8 +46,8 @@ export function LoginForm({ callbackUrl, bare = false }: { callbackUrl: string; 
     <form action={action} className={bare ? "flex flex-col gap-4" : cardClass}>
       <input type="hidden" name="callbackUrl" value={callbackUrl} />
       <ErrorBox message={state?.error} />
-      <Field label="이메일">
-        <input name="email" type="email" required autoComplete="email" defaultValue={state?.email} className={inputClass} />
+      <Field label="아이디">
+        <input name="username" required autoComplete="username" autoCapitalize="none" spellCheck={false} defaultValue={state?.username} className={inputClass} />
       </Field>
       <Field label="비밀번호">
         <input name="password" type="password" required autoComplete="current-password" className={inputClass} />
@@ -73,8 +73,19 @@ export function SignupForm({ callbackUrl = "/" }: { callbackUrl?: string }) {
       <Field label="이름">
         <input name="name" required maxLength={20} autoComplete="name" defaultValue={state?.name} className={inputClass} />
       </Field>
-      <Field label="이메일">
-        <input name="email" type="email" required maxLength={100} autoComplete="email" defaultValue={state?.email} className={inputClass} />
+      <Field label="아이디 (영문 소문자 · 숫자 · _ 4~20자)">
+        <input
+          name="username"
+          required
+          minLength={4}
+          maxLength={20}
+          pattern="[a-zA-Z0-9_]{4,20}"
+          autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
+          defaultValue={state?.username}
+          className={inputClass}
+        />
       </Field>
       <Field label="비밀번호 (8자 이상)">
         <input name="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" className={inputClass} />
